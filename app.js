@@ -12,7 +12,6 @@ const ICONS = {
   reload: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
   maximize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
   minimize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" x2="21" y1="10" y2="3"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
-  external: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>',
   close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
   copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
   check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
@@ -153,6 +152,27 @@ function getGeometricCoverSvg(coverStyle, title) {
           <circle cx="200" cy="150" r="35" fill="#f97316" stroke="#22d3ee" stroke-width="2.5" />
           <path d="M165 150 H235 M200 115 V185" stroke="#050816" stroke-width="2.5" />
           <path d="M175 126 Q200 150 175 174 M225 126 Q200 150 225 174" fill="none" stroke="#050816" stroke-width="2.5" />
+        </svg>`;
+    case 'bonk':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="bonk-glow" cx="50%" cy="48%" r="52%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.28" />
+              <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.1" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#bonk-glow)" />
+          <rect x="44" y="210" width="312" height="22" rx="11" fill="#141c38" stroke="#2d3b6b" stroke-width="2" />
+          <line x1="200" y1="88" x2="200" y2="196" stroke="#22d3ee" stroke-width="2" stroke-dasharray="6 6" stroke-opacity="0.55" />
+          <circle cx="152" cy="144" r="38" fill="#22d3ee" stroke="#050816" stroke-width="4" />
+          <circle cx="152" cy="144" r="46" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.45" />
+          <circle cx="248" cy="144" r="38" fill="#a855f7" stroke="#050816" stroke-width="4" />
+          <circle cx="248" cy="144" r="46" fill="none" stroke="#f472b6" stroke-width="2" stroke-opacity="0.5" />
+          <circle cx="200" cy="144" r="10" fill="#f1f5f9" />
+          <path d="M200 118 L200 130 M200 158 L200 170 M184 128 L192 136 M216 128 L208 136" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" />
         </svg>`;
     default:
       return `
@@ -342,15 +362,6 @@ function renderPlayer(activeGame) {
 
         <div class="player-footer-bar">
           <span>Click inside the game frame if keyboard controls do not respond immediately.</span>
-          <a
-            href="${escapeHtml(activeGame.iframe.src)}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="player-source-link"
-          >
-            Open iframe source
-            ${ICONS.external}
-          </a>
         </div>
       </div>
     </section>

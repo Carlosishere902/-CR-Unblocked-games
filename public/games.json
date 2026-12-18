@@ -23,7 +23,25 @@
         "scrolling": "no",
         "allow": "fullscreen; autoplay",
         "allowfullscreen": "allowfullscreen",
-        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\" data-wg-content=\"true\"></iframe>"
+        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" allow=\"fullscreen; autoplay\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "bonk-io",
+      "title": "Bonk.io",
+      "category": "Action",
+      "description": "Bump rivals off physics arenas in fast-paced multiplayer matches with custom maps and heavy slams.",
+      "controls": "Arrow Keys & X",
+      "coverStyle": "bonk",
+      "featured": false,
+      "iframe": {
+        "src": "https://multiplayer.gg/physics/",
+        "title": "Bonk.io",
+        "frameborder": "0",
+        "scrolling": "auto",
+        "allow": "fullscreen; autoplay",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://multiplayer.gg/physics/\" title=\"Bonk.io\" frameborder=\"0\" scrolling=\"auto\" allow=\"fullscreen; autoplay\" allowfullscreen></iframe>"
       }
     }
   ]
