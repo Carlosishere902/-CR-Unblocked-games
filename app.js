@@ -160,6 +160,19 @@ function getGeometricCoverSvg(coverStyle, title) {
       }
       return `<svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true"><rect width="400" height="300" fill="#0f172a" />${cells}</svg>`;
     }
+    case 'basketball':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <rect width="400" height="300" fill="#0f172a" />
+          <rect x="28" y="24" width="344" height="252" rx="10" fill="#131c2e" stroke="#334155" stroke-width="2" />
+          <line x1="200" y1="24" x2="200" y2="276" stroke="#334155" stroke-width="2" />
+          <circle cx="200" cy="150" r="46" fill="none" stroke="#334155" stroke-width="2" />
+          <rect x="28" y="92" width="64" height="116" fill="none" stroke="#334155" stroke-width="2" />
+          <rect x="308" y="92" width="64" height="116" fill="none" stroke="#334155" stroke-width="2" />
+          <circle cx="200" cy="150" r="34" fill="#f59e0b" />
+          <path d="M166 150 H234 M200 116 V184" stroke="#0b1120" stroke-width="2.5" />
+          <path d="M176 126 Q200 150 176 174 M224 126 Q200 150 224 174" fill="none" stroke="#0b1120" stroke-width="2.5" />
+        </svg>`;
     default:
       return `
         <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
@@ -196,10 +209,6 @@ function normalizeCatalogGames(games, loadedFromPublicDir) {
     let resolvedSrc = src;
     if (loadedFromPublicDir && src.startsWith('./games/')) {
       resolvedSrc = `./public/games/${src.slice('./games/'.length)}`;
-    } else if (loadedFromPublicDir && src.startsWith('/games/')) {
-      resolvedSrc = `./public${src}`;
-    } else if (!loadedFromPublicDir && src.startsWith('/games/')) {
-      resolvedSrc = `.${src}`;
     }
 
     const thumb = g?.thumbnail || '';
@@ -354,8 +363,11 @@ function renderPlayer(activeGame) {
             class="player-iframe"
             src="${escapeHtml(activeGame.iframe.src)}"
             title="${escapeHtml(activeGame.iframe.title || activeGame.title)}"
+            frameborder="${escapeHtml(activeGame.iframe.frameborder || '0')}"
+            scrolling="${escapeHtml(activeGame.iframe.scrolling || 'no')}"
             allow="${escapeHtml(activeGame.iframe.allow || 'fullscreen; autoplay')}"
-            sandbox="${escapeHtml(activeGame.iframe.sandbox || 'allow-scripts allow-same-origin')}"
+            allowfullscreen
+            ${activeGame.iframe.sandbox ? `sandbox="${escapeHtml(activeGame.iframe.sandbox)}"` : ''}
           ></iframe>
         </div>
 

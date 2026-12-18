@@ -1,3 +1,29 @@
 {
-  "games": []
+  "games": [
+    {
+      "id": "basketball-stars",
+      "title": "Basketball Stars",
+      "category": "Action",
+      "description": "Hit the court solo or with a friend in fast-paced arcade basketball matches.",
+      "controls": "WASD, Arrow Keys & Space",
+      "coverStyle": "basketball",
+      "featured": true,
+      "iframe": {
+        "id": "gameFrame",
+        "width": "1060",
+        "height": "650",
+        "src": "/games/2024/gm/basketball-stars/index.html",
+        "title": "Basketball Stars",
+        "marginwidth": "0",
+        "marginheight": "0",
+        "hspace": "0",
+        "vspace": "0",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen; autoplay",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\" data-wg-content=\"true\"></iframe>"
+      }
+    }
+  ]
 }
