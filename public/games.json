@@ -6,15 +6,15 @@
       "category": "Puzzle",
       "description": "Slide numbered tiles across the 4x4 board to combine matching powers of two and reach 2048.",
       "controls": "Arrow Keys or WASD",
-      "thumbnail": "/src/assets/images/thumb_2048_1797554259118.jpg",
+      "thumbnail": "./src/assets/images/thumb_2048_1797554259118.jpg",
       "coverStyle": "2048",
       "featured": true,
       "iframe": {
-        "src": "/games/2048.html",
+        "src": "./games/2048.html",
         "title": "2048 Merge",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/2048.html\" title=\"2048 Merge\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/2048.html\" title=\"2048 Merge\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -23,15 +23,15 @@
       "category": "Puzzle",
       "description": "Rotate and drop falling tetrominoes to clear horizontal lines before the stack reaches the top.",
       "controls": "Arrows & Space",
-      "thumbnail": "/src/assets/images/thumb_tetris_1797554259180.jpg",
+      "thumbnail": "./src/assets/images/thumb_tetris_1797554259180.jpg",
       "coverStyle": "tetris",
       "featured": true,
       "iframe": {
-        "src": "/games/tetris.html",
+        "src": "./games/tetris.html",
         "title": "Block Stack",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/tetris.html\" title=\"Block Stack\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/tetris.html\" title=\"Block Stack\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -40,15 +40,15 @@
       "category": "Arcade",
       "description": "Steer your growing serpent across the grid to collect fruit while avoiding walls or your tail.",
       "controls": "Arrow Keys or WASD",
-      "thumbnail": "/src/assets/images/thumb_snake_1797554259256.jpg",
+      "thumbnail": "./src/assets/images/thumb_snake_1797554259256.jpg",
       "coverStyle": "snake",
       "featured": false,
       "iframe": {
-        "src": "/games/snake.html",
+        "src": "./games/snake.html",
         "title": "Grid Serpent",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/snake.html\" title=\"Grid Serpent\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/snake.html\" title=\"Grid Serpent\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -57,15 +57,15 @@
       "category": "Action",
       "description": "Pilot an orbital starfighter through escalating drone waves and dodge incoming plasma volleys.",
       "controls": "Mouse or Arrows & Space",
-      "thumbnail": "/src/assets/images/thumb_space_blaster_1797554260276.jpg",
+      "thumbnail": "./src/assets/images/thumb_space_blaster_1797554260276.jpg",
       "coverStyle": "space",
       "featured": true,
       "iframe": {
-        "src": "/games/space-blaster.html",
+        "src": "./games/space-blaster.html",
         "title": "Starfighter Assault",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/space-blaster.html\" title=\"Starfighter Assault\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/space-blaster.html\" title=\"Starfighter Assault\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -74,15 +74,15 @@
       "category": "Arcade",
       "description": "Deflect the energy sphere off your paddle to shatter layered brick formations across multiple levels.",
       "controls": "Mouse or Left/Right",
-      "thumbnail": "/src/assets/images/thumb_breakout_1797554260371.jpg",
+      "thumbnail": "./src/assets/images/thumb_breakout_1797554260371.jpg",
       "coverStyle": "breakout",
       "featured": false,
       "iframe": {
-        "src": "/games/breakout.html",
+        "src": "./games/breakout.html",
         "title": "Brick Breaker",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/breakout.html\" title=\"Brick Breaker\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/breakout.html\" title=\"Brick Breaker\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -95,11 +95,11 @@
       "coverStyle": "minesweeper",
       "featured": false,
       "iframe": {
-        "src": "/games/minesweeper.html",
+        "src": "./games/minesweeper.html",
         "title": "Minesweeper",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/minesweeper.html\" title=\"Minesweeper\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/minesweeper.html\" title=\"Minesweeper\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -112,11 +112,11 @@
       "coverStyle": "flappy",
       "featured": false,
       "iframe": {
-        "src": "/games/flappy.html",
+        "src": "./games/flappy.html",
         "title": "Sky Hopper",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/flappy.html\" title=\"Sky Hopper\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/flappy.html\" title=\"Sky Hopper\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -129,11 +129,11 @@
       "coverStyle": "dino",
       "featured": false,
       "iframe": {
-        "src": "/games/dino-dash.html",
+        "src": "./games/dino-dash.html",
         "title": "Canyon Runner",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/dino-dash.html\" title=\"Canyon Runner\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/dino-dash.html\" title=\"Canyon Runner\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -146,11 +146,11 @@
       "coverStyle": "pong",
       "featured": false,
       "iframe": {
-        "src": "/games/pong.html",
+        "src": "./games/pong.html",
         "title": "Rally Pong",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/pong.html\" title=\"Rally Pong\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/pong.html\" title=\"Rally Pong\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     },
     {
@@ -163,11 +163,11 @@
       "coverStyle": "memory",
       "featured": false,
       "iframe": {
-        "src": "/games/memory.html",
+        "src": "./games/memory.html",
         "title": "Pattern Match",
         "allow": "fullscreen; autoplay",
         "sandbox": "allow-scripts allow-same-origin",
-        "embedHtml": "<iframe src=\"/games/memory.html\" title=\"Pattern Match\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
+        "embedHtml": "<iframe src=\"./games/memory.html\" title=\"Pattern Match\" allow=\"fullscreen; autoplay\" sandbox=\"allow-scripts allow-same-origin\"></iframe>"
       }
     }
   ]

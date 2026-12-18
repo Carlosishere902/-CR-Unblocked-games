@@ -12,10 +12,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="app"></div>
+    <noscript>
+      <div style="max-width:600px;margin:64px auto;padding:24px;font-family:system-ui,sans-serif;color:#f8fafc;background:#131c2e;border:1px solid #334155;border-radius:12px;">
+        JavaScript is required to load the games.json iframe catalog.
+      </div>
+    </noscript>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>
-
