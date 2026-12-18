@@ -395,7 +395,10 @@ function renderHero(featuredGame) {
                     ${ICONS.play}
                     Play ${escapeHtml(featuredGame.title)}
                   </button>`
-                : ''
+                : `<button type="button" class="btn btn-primary btn-lg" data-action="open-add-modal">
+                    ${ICONS.plus}
+                    Add Iframe Game
+                  </button>`
             }
             <button type="button" class="btn btn-secondary btn-lg" data-action="scroll-library">
               Browse Catalog
@@ -461,6 +464,15 @@ function renderCatalogGrid(filteredGames) {
   }
 
   if (filteredGames.length === 0) {
+    if (getAllGames().length === 0) {
+      return `
+        <div class="state-card">
+          <p class="state-title">No games in catalog</p>
+          <p class="state-text">Add an iframe URL or embed snippet to start building your games.json library.</p>
+          <button type="button" class="btn btn-primary" data-action="open-add-modal">${ICONS.plus} Add Iframe Game</button>
+        </div>`;
+    }
+
     const emptyHint =
       state.navSection === 'favorites'
         ? 'Mark games as favorites to keep quick access to them here.'
