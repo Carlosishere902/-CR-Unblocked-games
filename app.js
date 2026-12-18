@@ -174,6 +174,104 @@ function getGeometricCoverSvg(coverStyle, title) {
           <circle cx="200" cy="144" r="10" fill="#f1f5f9" />
           <path d="M200 118 L200 130 M200 158 L200 170 M184 128 L192 136 M216 128 L208 136" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" />
         </svg>`;
+    case 'soccer':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="soccer-glow" cx="50%" cy="52%" r="55%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.24" />
+              <stop offset="55%" stop-color="#10b981" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#soccer-glow)" />
+          <rect x="34" y="34" width="332" height="232" rx="14" fill="#091521" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.55" />
+          <line x1="200" y1="34" x2="200" y2="266" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.4" />
+          <circle cx="200" cy="150" r="44" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.45" />
+          <rect x="34" y="96" width="54" height="108" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.4" />
+          <rect x="312" y="96" width="54" height="108" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.4" />
+          <circle cx="200" cy="150" r="24" fill="#f1f5f9" stroke="#0b1126" stroke-width="3" />
+          <polygon points="200,136 211,144 207,157 193,157 189,144" fill="#0b1126" />
+          <path d="M200 136 L200 126 M211 144 L222 141 M207 157 L213 168 M193 157 L187 168 M189 144 L178 141" stroke="#0b1126" stroke-width="2.5" stroke-linecap="round" />
+        </svg>`;
+    case 'freekick':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="fk-glow" cx="52%" cy="46%" r="55%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.26" />
+              <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#fk-glow)" />
+          <rect x="78" y="64" width="244" height="114" rx="4" fill="#0b1126" fill-opacity="0.65" stroke="#f1f5f9" stroke-width="4" />
+          <line x1="78" y1="92" x2="322" y2="92" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="78" y1="120" x2="322" y2="120" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="78" y1="148" x2="322" y2="148" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="126" y1="64" x2="126" y2="178" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="175" y1="64" x2="175" y2="178" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="225" y1="64" x2="225" y2="178" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <line x1="274" y1="64" x2="274" y2="178" stroke="#22d3ee" stroke-width="1" stroke-opacity="0.28" />
+          <circle cx="282" cy="96" r="18" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="6 4" />
+          <path d="M138 242 Q196 150 278 100" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8" />
+          <circle cx="136" cy="242" r="22" fill="#f1f5f9" stroke="#0b1126" stroke-width="3" />
+          <polygon points="136,229 146,236 142,248 130,248 126,236" fill="#0b1126" />
+        </svg>`;
+    case 'run3':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="run3-glow" cx="50%" cy="46%" r="58%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.32" />
+              <stop offset="55%" stop-color="#a855f7" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#run3-glow)" />
+          <circle cx="58" cy="52" r="2" fill="#f1f5f9" fill-opacity="0.7" />
+          <circle cx="332" cy="48" r="2" fill="#67e8f9" fill-opacity="0.8" />
+          <circle cx="364" cy="212" r="1.5" fill="#f1f5f9" fill-opacity="0.6" />
+          <circle cx="42" cy="238" r="1.5" fill="#a855f7" fill-opacity="0.8" />
+          <polygon points="0,0 148,112 148,176 0,300" fill="#111936" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.5" />
+          <polygon points="400,0 252,112 252,176 400,300" fill="#111936" stroke="#a855f7" stroke-width="2" stroke-opacity="0.5" />
+          <polygon points="0,300 148,176 252,176 400,300" fill="#192448" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.65" />
+          <polygon points="0,0 148,112 252,112 400,0" fill="#0b1126" stroke="#2d3b6b" stroke-width="1.5" />
+          <rect x="148" y="112" width="104" height="64" fill="#050816" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.8" />
+          <line x1="92" y1="222" x2="308" y2="222" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.45" />
+          <line x1="126" y1="194" x2="274" y2="194" stroke="#a855f7" stroke-width="2" stroke-opacity="0.45" />
+          <rect x="190" y="182" width="20" height="24" rx="8" fill="#cbd5e1" />
+          <circle cx="200" cy="172" r="11" fill="#e2e8f0" />
+          <rect x="195" y="169" width="4" height="4" rx="1" fill="#050816" />
+          <rect x="202" y="169" width="4" height="4" rx="1" fill="#050816" />
+        </svg>`;
+    case 'footballlegends':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="fl-glow" cx="50%" cy="46%" r="58%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+              <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#fl-glow)" />
+          <rect x="0" y="218" width="400" height="82" fill="#0e2a29" />
+          <line x1="0" y1="218" x2="400" y2="218" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.55" />
+          <rect x="18" y="110" width="42" height="108" fill="none" stroke="#f1f5f9" stroke-width="3" stroke-opacity="0.7" />
+          <rect x="340" y="110" width="42" height="108" fill="none" stroke="#f1f5f9" stroke-width="3" stroke-opacity="0.7" />
+          <circle cx="132" cy="158" r="24" fill="#22d3ee" stroke="#050816" stroke-width="3" />
+          <rect x="116" y="180" width="32" height="38" rx="8" fill="#1e3a8a" stroke="#22d3ee" stroke-width="2" />
+          <circle cx="268" cy="158" r="24" fill="#f43f5e" stroke="#050816" stroke-width="3" />
+          <rect x="252" y="180" width="32" height="38" rx="8" fill="#7f1d1d" stroke="#f43f5e" stroke-width="2" />
+          <circle cx="200" cy="112" r="20" fill="#f1f5f9" stroke="#0b1126" stroke-width="3" />
+          <polygon points="200,101 209,107 206,118 194,118 191,107" fill="#0b1126" />
+          <path d="M168 122 L148 134 M232 122 L252 134" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5" />
+        </svg>`;
     default:
       return `
         <div style="width:100%;height:100%;background:linear-gradient(135deg,#080d1e,#141c38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
@@ -200,6 +298,73 @@ const state = {
 };
 
 const appRoot = document.getElementById('app');
+let nativeFullscreenActive = false;
+
+function getNativeFullscreenElement() {
+  return (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    null
+  );
+}
+
+function buildIframeAllow(rawAllow) {
+  const base = rawAllow && String(rawAllow).trim() ? String(rawAllow).trim() : 'fullscreen *; autoplay *; gamepad *';
+  const parts = base
+    .split(';')
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => {
+      if (p.toLowerCase() === 'fullscreen') return 'fullscreen *';
+      if (p.toLowerCase() === 'autoplay') return 'autoplay *';
+      if (p.toLowerCase() === 'gamepad') return 'gamepad *';
+      return p;
+    });
+  if (!parts.some((p) => p.toLowerCase().startsWith('fullscreen'))) {
+    parts.unshift('fullscreen *');
+  }
+  if (!parts.some((p) => p.toLowerCase().startsWith('autoplay'))) {
+    parts.push('autoplay *');
+  }
+  if (!parts.some((p) => p.toLowerCase().startsWith('gamepad'))) {
+    parts.push('gamepad *');
+  }
+  return parts.join('; ');
+}
+
+function syncFullscreenUI() {
+  const stage = document.getElementById('player-stage');
+  const btn = document.querySelector('[data-role="fullscreen-btn"]');
+  if (stage) {
+    stage.classList.toggle('is-fullscreen', state.isFullscreen);
+  }
+  document.body.classList.toggle('player-fullscreen', state.isFullscreen && Boolean(stage));
+  if (btn) {
+    btn.setAttribute('aria-pressed', state.isFullscreen ? 'true' : 'false');
+    btn.innerHTML = `${state.isFullscreen ? ICONS.minimize : ICONS.maximize} ${state.isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}`;
+  }
+}
+
+async function exitFullscreenMode() {
+  state.isFullscreen = false;
+  nativeFullscreenActive = false;
+  syncFullscreenUI();
+  const nativeEl = getNativeFullscreenElement();
+  if (nativeEl) {
+    try {
+      if (document.exitFullscreen) {
+        await document.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        await document.webkitExitFullscreen();
+      } else if (document.mozCancelFullScreen) {
+        await document.mozCancelFullScreen();
+      }
+    } catch {
+      // Ignore exit errors
+    }
+  }
+}
 
 function normalizeCatalogGames(games, loadedFromPublicDir) {
   return games.map((g) => {
@@ -286,6 +451,7 @@ function getFilteredGames() {
 }
 
 function launchGame(id) {
+  exitFullscreenMode();
   state.activeGameId = id;
   state.reloadKey += 1;
   state.recentIds = [id, ...state.recentIds.filter((item) => item !== id)].slice(0, 12);
@@ -311,7 +477,7 @@ function renderPlayer(activeGame) {
   const isFav = state.favorites.includes(activeGame.id);
   return `
     <section class="container player-section" aria-label="Playing ${escapeHtml(activeGame.title)}">
-      <div class="player-shell" id="player-stage">
+      <div class="player-shell${state.isFullscreen ? ' is-fullscreen' : ''}" id="player-stage">
         <div class="player-toolbar">
           <div class="player-meta-left">
             <button type="button" class="btn btn-secondary" data-action="close-player">
@@ -339,7 +505,13 @@ function renderPlayer(activeGame) {
               ${ICONS.reload}
               Reload
             </button>
-            <button type="button" class="btn btn-primary" data-action="toggle-fullscreen">
+            <button
+              type="button"
+              class="btn btn-primary"
+              data-action="toggle-fullscreen"
+              data-role="fullscreen-btn"
+              aria-pressed="${state.isFullscreen ? 'true' : 'false'}"
+            >
               ${state.isFullscreen ? ICONS.minimize : ICONS.maximize}
               ${state.isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
             </button>
@@ -354,8 +526,10 @@ function renderPlayer(activeGame) {
             title="${escapeHtml(activeGame.iframe.title || activeGame.title)}"
             frameborder="${escapeHtml(activeGame.iframe.frameborder || '0')}"
             scrolling="${escapeHtml(activeGame.iframe.scrolling || 'no')}"
-            allow="${escapeHtml(activeGame.iframe.allow || 'fullscreen; autoplay')}"
+            allow="${escapeHtml(buildIframeAllow(activeGame.iframe.allow))}"
             allowfullscreen
+            webkitallowfullscreen
+            mozallowfullscreen
             ${activeGame.iframe.sandbox ? `sandbox="${escapeHtml(activeGame.iframe.sandbox)}"` : ''}
           ></iframe>
         </div>
@@ -707,11 +881,13 @@ appRoot?.addEventListener('click', async (e) => {
   switch (action) {
     case 'go-home':
       e.preventDefault();
+      await exitFullscreenMode();
       state.activeGameId = null;
       state.navSection = 'all';
       render();
       break;
     case 'nav-section':
+      await exitFullscreenMode();
       state.activeGameId = null;
       state.navSection = actionEl.getAttribute('data-section') || 'all';
       render();
@@ -726,6 +902,7 @@ appRoot?.addEventListener('click', async (e) => {
       break;
     }
     case 'close-player':
+      await exitFullscreenMode();
       state.activeGameId = null;
       render();
       break;
@@ -741,15 +918,25 @@ appRoot?.addEventListener('click', async (e) => {
     case 'toggle-fullscreen': {
       const stage = document.getElementById('player-stage');
       if (!stage) break;
-      try {
-        if (!document.fullscreenElement) {
-          await stage.requestFullscreen();
-        } else {
-          await document.exitFullscreen();
+      if (state.isFullscreen || getNativeFullscreenElement()) {
+        await exitFullscreenMode();
+      } else {
+        // Apply viewport-fill fullscreen immediately so it always works even when native fullscreen is blocked
+        state.isFullscreen = true;
+        syncFullscreenUI();
+        try {
+          if (stage.requestFullscreen) {
+            await stage.requestFullscreen();
+          } else if (stage.webkitRequestFullscreen) {
+            await stage.webkitRequestFullscreen();
+          } else if (stage.mozRequestFullScreen) {
+            await stage.mozRequestFullScreen();
+          }
+        } catch {
+          // Keep CSS viewport-fill fullscreen active when parent frame or browser blocks native fullscreen
         }
-      } catch {
-        // Ignore if fullscreen is blocked by parent frame
       }
+      document.getElementById('active-game-iframe')?.focus();
       break;
     }
     case 'focus-frame':
@@ -813,15 +1000,31 @@ appRoot?.addEventListener('click', async (e) => {
   }
 });
 
-document.addEventListener('fullscreenchange', () => {
-  state.isFullscreen = Boolean(document.fullscreenElement);
-  render();
-});
+function handleNativeFullscreenChange() {
+  if (getNativeFullscreenElement()) {
+    nativeFullscreenActive = true;
+    state.isFullscreen = true;
+    syncFullscreenUI();
+  } else if (nativeFullscreenActive) {
+    nativeFullscreenActive = false;
+    state.isFullscreen = false;
+    syncFullscreenUI();
+  }
+}
+
+document.addEventListener('fullscreenchange', handleNativeFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleNativeFullscreenChange);
+document.addEventListener('mozfullscreenchange', handleNativeFullscreenChange);
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && state.showJsonModal) {
-    state.showJsonModal = false;
-    render();
+  if (e.key === 'Escape') {
+    if (state.showJsonModal) {
+      state.showJsonModal = false;
+      render();
+    } else if (state.isFullscreen && !getNativeFullscreenElement()) {
+      state.isFullscreen = false;
+      syncFullscreenUI();
+    }
   }
 });
 

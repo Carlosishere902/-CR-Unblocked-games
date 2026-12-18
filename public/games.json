@@ -21,9 +21,9 @@
         "vspace": "0",
         "frameborder": "0",
         "scrolling": "no",
-        "allow": "fullscreen; autoplay",
+        "allow": "fullscreen *; autoplay *; gamepad *",
         "allowfullscreen": "allowfullscreen",
-        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" allow=\"fullscreen; autoplay\" allowfullscreen></iframe>"
+        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" allow=\"fullscreen *; autoplay *; gamepad *\" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>"
       }
     },
     {
@@ -35,13 +35,95 @@
       "coverStyle": "bonk",
       "featured": false,
       "iframe": {
+        "width": "800",
+        "height": "600",
         "src": "https://multiplayer.gg/physics/",
         "title": "Bonk.io",
         "frameborder": "0",
         "scrolling": "auto",
-        "allow": "fullscreen; autoplay",
+        "allow": "fullscreen *; autoplay *; gamepad *",
         "allowfullscreen": "allowfullscreen",
-        "embedHtml": "<iframe src=\"https://multiplayer.gg/physics/\" title=\"Bonk.io\" frameborder=\"0\" scrolling=\"auto\" allow=\"fullscreen; autoplay\" allowfullscreen></iframe>"
+        "embedHtml": "<iframe src=\"https://multiplayer.gg/physics/\" width=\"800\" height=\"600\" frameborder=\"0\" scrolling=\"auto\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "soccer-skills-euro-cup-2021",
+      "title": "Soccer Skills Euro Cup 2021",
+      "category": "Action",
+      "description": "Dribble, pass, and bend winning shots in fast 3D tournament soccer matches.",
+      "controls": "Mouse / Touch (Drag to Move & Shoot)",
+      "coverStyle": "soccer",
+      "featured": false,
+      "iframe": {
+        "width": "100%",
+        "height": "600",
+        "src": "https://soccerskillseurocup-pro.github.io/file/",
+        "title": "Soccer Skills Euro Cup 2021",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://soccerskillseurocup-pro.github.io/file/\" width=\"100%\" height=\"600\" frameborder=\"0\" scrolling=\"no\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "3d-free-kick",
+      "title": "3D Free Kick",
+      "category": "Action",
+      "description": "Curve shots past the wall and beat the goalkeeper to rack up high scores in 3D free kick challenges.",
+      "controls": "Mouse / Touch (Swipe to Shoot)",
+      "coverStyle": "freekick",
+      "featured": false,
+      "iframe": {
+        "width": "800",
+        "height": "600",
+        "src": "https://unblockedgames1024.gitlab.io/3d-free-kick/",
+        "title": "3D Free Kick",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://unblockedgames1024.gitlab.io/3d-free-kick/\" width=\"800\" height=\"600\" frameborder=\"0\" scrolling=\"no\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "run-3",
+      "title": "Run 3",
+      "category": "Arcade",
+      "description": "Dash, jump, and rotate gravity through endless floating space tunnels.",
+      "controls": "Arrow Keys / WASD & Space",
+      "coverStyle": "run3",
+      "featured": false,
+      "iframe": {
+        "width": "100%",
+        "height": "600",
+        "src": "https://lekug.github.io/tn6pS9dCf37xAhkJv/index.html",
+        "title": "Run 3",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://lekug.github.io/tn6pS9dCf37xAhkJv/index.html\" title=\"Run 3\" style=\"width: 100%; height: 600px; border: none;\" scrolling=\"no\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "football-legends",
+      "title": "Football Legends",
+      "category": "Action",
+      "description": "Play fast-paced 1v1 and 2v2 arcade soccer matches solo or with a friend using super shots and headers.",
+      "controls": "WASD / Arrow Keys, X/Z or K/L",
+      "coverStyle": "footballlegends",
+      "featured": false,
+      "iframe": {
+        "width": "920",
+        "height": "480",
+        "src": "https://footballlegends-pro.github.io/football-legends/",
+        "title": "Football Legends",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://footballlegends-pro.github.io/football-legends/\" width=\"920\" height=\"480\" scrolling=\"no\" frameborder=\"0\" allowfullscreen></iframe>"
       }
     }
   ]

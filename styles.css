@@ -461,10 +461,66 @@ textarea:focus-visible {
   background-color: #070b14;
 }
 
+.player-shell:fullscreen,
+.player-shell.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000;
+  border-radius: 0;
+  border: 0;
+  margin: 0;
+}
+
+.player-shell:-webkit-full-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000;
+  border-radius: 0;
+  border: 0;
+  margin: 0;
+}
+
+.player-shell.is-fullscreen .player-toolbar,
+.player-shell:fullscreen .player-toolbar {
+  padding: 10px 16px;
+}
+
+.player-shell:-webkit-full-screen .player-toolbar {
+  padding: 10px 16px;
+}
+
+.player-shell.is-fullscreen .player-frame-wrap,
 .player-shell:fullscreen .player-frame-wrap {
   flex: 1;
   height: auto;
+  min-height: 0;
   max-height: none;
+}
+
+.player-shell:-webkit-full-screen .player-frame-wrap {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.player-shell.is-fullscreen .player-footer-bar,
+.player-shell:fullscreen .player-footer-bar {
+  display: none;
+}
+
+.player-shell:-webkit-full-screen .player-footer-bar {
+  display: none;
+}
+
+body.player-fullscreen {
+  overflow: hidden;
 }
 
 .player-iframe {
