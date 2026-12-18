@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canyon Runner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0b1120; color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .wrap { width: min(96vw, 680px); display: flex; flex-direction: column; gap: 10px; }
+    .hud {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #131c2e; border: 1px solid #243047; border-radius: 10px;
+      padding: 10px 14px; font-size: 13px; font-variant-numeric: tabular-nums;
+    }
+    .hud strong { color: #f59e0b; margin-left: 5px; }
+    .stage {
+      position: relative; border: 1px solid #243047; border-radius: 12px;
+      overflow: hidden; background: #0f172a; aspect-ratio: 16 / 9;
+    }
+    canvas { width: 100%; height: 100%; display: block; cursor: pointer; }
+    .overlay {
+      position: absolute; inset: 0; background: rgba(11, 17, 32, 0.84);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; text-align: center; padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+    .btn {
+      background: #f59e0b; color: #0b1120; border: none; border-radius: 8px;
+      padding: 10px 22px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hud">
+      <div>Distance<strong id="score">0m</strong></div>
+      <div>Best<strong id="best">0m</strong></div>
+    </div>
+    <div class="stage">
+      <canvas id="cv" width="680" height="380"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="ovTitle" style="font-size:26px;font-weight:800">Canyon Runner</h2>
+        <p id="ovSub" style="font-size:13px;color:#94a3b8">Space or Up Arrow to jump · Down Arrow to duck</p>
+        <button class="btn" id="startBtn">Start Run</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const overlay = document.getElementById('overlay');
+
+    let best = Number(localStorage.getItem('arcade_dino_best') || 0);
+    bestEl.textContent = best + 'm';
+    const GROUND = 310;
+    let runner = { x: 80, y: GROUND - 44, w: 32, h: 44, vy: 0, duck: false };
+    let obstacles = [], speed = 5.5, dist = 0, running = false, spawnTick = 0;
+
+    function start() {
+      runner = { x: 80, y: GROUND - 44, w: 32, h: 44, vy: 0, duck: false };
+      obstacles = []; speed = 5.5; dist = 0; spawnTick = 40;
+      running = true;
+      overlay.classList.add('hidden');
+      requestAnimationFrame(loop);
+    }
+
+    function jump() {
+      if (!running) { start(); return; }
+      const targetY = GROUND - (runner.duck ? 24 : 44);
+      if (runner.y >= targetY - 1) runner.vy = -12.5;
+    }
+
+    function update() {
+      dist += speed * 0.08;
+      const m = Math.floor(dist);
+      scoreEl.textContent = m + 'm';
+      if (m > best) {
+        best = m;
+        bestEl.textContent = best + 'm';
+        localStorage.setItem('arcade_dino_best', String(best));
+      }
+      speed = Math.min(11.5, 5.5 + dist * 0.004);
+
+      const curH = runner.duck ? 24 : 44;
+      runner.h = curH;
+      runner.vy += 0.68;
+      runner.y += runner.vy;
+      if (runner.y > GROUND - curH) { runner.y = GROUND - curH; runner.vy = 0; }
+
+      spawnTick--;
+      if (spawnTick <= 0) {
+        const isHigh = Math.random() < 0.28 && dist > 120;
+        if (isHigh) {
+          obstacles.push({ x: 700, y: GROUND - 54, w: 34, h: 20, type: 'drone' });
+        } else {
+          const h = 32 + Math.floor(Math.random() * 24);
+          obstacles.push({ x: 700, y: GROUND - h, w: 22 + Math.floor(Math.random() * 14), h, type: 'spire' });
+        }
+        spawnTick = Math.max(42, Math.floor(85 - speed * 3 + Math.random() * 35));
+      }
+
+      for (const ob of obstacles) {
+        ob.x -= speed;
+        if (
+          runner.x + 4 < ob.x + ob.w &&
+          runner.x + runner.w - 4 > ob.x &&
+          runner.y + 4 < ob.y + ob.h &&
+          runner.y + runner.h - 4 > ob.y
+        ) {
+          running = false;
+          document.getElementById('ovTitle').textContent = 'Run Ended';
+          document.getElementById('ovSub').textContent = `Distance: ${m}m · Best: ${best}m`;
+          document.getElementById('startBtn').textContent = 'Run Again';
+          overlay.classList.remove('hidden');
+          return;
+        }
+      }
+      obstacles = obstacles.filter(o => o.x + o.w > -20);
+    }
+
+    function draw() {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, 680, 380);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(0, GROUND, 680, 70);
+      ctx.strokeStyle = '#334155';
+      ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(680, GROUND); ctx.stroke();
+
+      // runner
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.roundRect(runner.x, runner.y, runner.w, runner.h, 6);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(runner.x + runner.w - 10, runner.y + 6, 5, 5);
+
+      // obstacles
+      obstacles.forEach(ob => {
+        ctx.fillStyle = ob.type === 'drone' ? '#38bdf8' : '#ef4444';
+        ctx.beginPath();
+        ctx.roundRect(ob.x, ob.y, ob.w, ob.h, 4);
+        ctx.fill();
+      });
+    }
+
+    function loop() {
+      if (!running) return;
+      update(); draw();
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('keydown', e => {
+      if ([' ', 'ArrowUp', 'ArrowDown'].includes(e.key)) e.preventDefault();
+      if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w') jump();
+      if (e.key === 'ArrowDown' || e.key === 's') runner.duck = true;
+    });
+    window.addEventListener('keyup', e => {
+      if (e.key === 'ArrowDown' || e.key === 's') runner.duck = false;
+    });
+    cv.addEventListener('pointerdown', () => { window.focus(); jump(); });
+    document.getElementById('startBtn').addEventListener('click', start);
+    draw();
+  </script>
+</body>
+</html>

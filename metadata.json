@@ -1,0 +1,6 @@
+{
+  "name": "ArcadeVault",
+  "description": "Fast, unblocked browser arcade games loaded from a clean JSON iframe catalog.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
