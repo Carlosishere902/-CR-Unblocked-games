@@ -1,16 +1,13 @@
 const CATEGORIES = ['All', 'Puzzle', 'Arcade', 'Action', 'Classic'];
 const FAVORITES_KEY = 'arcadevault_favorites_v1';
 const RECENT_KEY = 'arcadevault_recent_v1';
-const CUSTOM_GAMES_KEY = 'arcadevault_custom_games_v1';
 const HERO_BANNER_SRC = './src/assets/images/arcade_hero_banner_1797554259270.jpg';
 
 const ICONS = {
-  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
   play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
   search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
   heart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
   heartFilled: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
-  trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>',
   back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
   reload: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
   maximize: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>',
@@ -20,7 +17,7 @@ const ICONS = {
   copy: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>',
   check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
   download: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>',
-  gamepad: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>',
+  gamepad: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="2"/></svg>',
 };
 
 function readStorageArray(key) {
@@ -49,30 +46,6 @@ function escapeHtml(value) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function isSafeIframeSrc(rawUrl) {
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return false;
-  if ((trimmed.startsWith('./') || trimmed.startsWith('/')) && !trimmed.startsWith('//')) {
-    return true;
-  }
-  try {
-    const parsed = new URL(trimmed);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
-  } catch {
-    return false;
-  }
-}
-
-function parseIframeInput(input) {
-  const trimmed = input.trim();
-  if (!trimmed) return null;
-  if (trimmed.toLowerCase().includes('<iframe')) {
-    const match = trimmed.match(/src\s*=\s*["']([^"']+)["']/i);
-    return match ? match[1].trim() : null;
-  }
-  return trimmed;
 }
 
 function getGeometricCoverSvg(coverStyle, title) {
@@ -163,19 +136,27 @@ function getGeometricCoverSvg(coverStyle, title) {
     case 'basketball':
       return `
         <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
-          <rect width="400" height="300" fill="#0f172a" />
-          <rect x="28" y="24" width="344" height="252" rx="10" fill="#131c2e" stroke="#334155" stroke-width="2" />
-          <line x1="200" y1="24" x2="200" y2="276" stroke="#334155" stroke-width="2" />
-          <circle cx="200" cy="150" r="46" fill="none" stroke="#334155" stroke-width="2" />
-          <rect x="28" y="92" width="64" height="116" fill="none" stroke="#334155" stroke-width="2" />
-          <rect x="308" y="92" width="64" height="116" fill="none" stroke="#334155" stroke-width="2" />
-          <circle cx="200" cy="150" r="34" fill="#f59e0b" />
-          <path d="M166 150 H234 M200 116 V184" stroke="#0b1120" stroke-width="2.5" />
-          <path d="M176 126 Q200 150 176 174 M224 126 Q200 150 224 174" fill="none" stroke="#0b1120" stroke-width="2.5" />
+          <defs>
+            <radialGradient id="neon-court-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+              <stop offset="65%" stop-color="#a855f7" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#neon-court-glow)" />
+          <rect x="28" y="24" width="344" height="252" rx="10" fill="#0b1126" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.7" />
+          <line x1="200" y1="24" x2="200" y2="276" stroke="#a855f7" stroke-width="2" stroke-opacity="0.65" />
+          <circle cx="200" cy="150" r="48" fill="none" stroke="#a855f7" stroke-width="2" stroke-opacity="0.75" />
+          <rect x="28" y="92" width="64" height="116" fill="none" stroke="#2d3b6b" stroke-width="2" />
+          <rect x="308" y="92" width="64" height="116" fill="none" stroke="#2d3b6b" stroke-width="2" />
+          <circle cx="200" cy="150" r="35" fill="#f97316" stroke="#22d3ee" stroke-width="2.5" />
+          <path d="M165 150 H235 M200 115 V185" stroke="#050816" stroke-width="2.5" />
+          <path d="M175 126 Q200 150 175 174 M225 126 Q200 150 225 174" fill="none" stroke="#050816" stroke-width="2.5" />
         </svg>`;
     default:
       return `
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#080d1e,#141c38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
           ${ICONS.gamepad}
           <span style="font-size:13px;font-weight:600;color:#e2e8f0;">${escapeHtml(title)}</span>
         </div>`;
@@ -184,7 +165,6 @@ function getGeometricCoverSvg(coverStyle, title) {
 
 const state = {
   baseGames: [],
-  customGames: readStorageArray(CUSTOM_GAMES_KEY),
   loading: true,
   loadError: '',
   navSection: 'all',
@@ -194,10 +174,8 @@ const state = {
   reloadKey: 0,
   favorites: readStorageArray(FAVORITES_KEY),
   recentIds: readStorageArray(RECENT_KEY),
-  showAddModal: false,
   showJsonModal: false,
   copiedJson: false,
-  addFormError: '',
   isFullscreen: false,
 };
 
@@ -255,7 +233,7 @@ async function loadCatalog() {
 }
 
 function getAllGames() {
-  return [...state.baseGames, ...state.customGames];
+  return state.baseGames;
 }
 
 function getFilteredGames() {
@@ -306,15 +284,6 @@ function toggleFavorite(id) {
     state.favorites = [...state.favorites, id];
   }
   writeStorageArray(FAVORITES_KEY, state.favorites);
-  render();
-}
-
-function deleteCustomGame(id) {
-  state.customGames = state.customGames.filter((g) => g.id !== id);
-  writeStorageArray(CUSTOM_GAMES_KEY, state.customGames);
-  if (state.activeGameId === id) {
-    state.activeGameId = null;
-  }
   render();
 }
 
@@ -407,10 +376,7 @@ function renderHero(featuredGame) {
                     ${ICONS.play}
                     Play ${escapeHtml(featuredGame.title)}
                   </button>`
-                : `<button type="button" class="btn btn-primary btn-lg" data-action="open-add-modal">
-                    ${ICONS.plus}
-                    Add Iframe Game
-                  </button>`
+                : ''
             }
             <button type="button" class="btn btn-secondary btn-lg" data-action="scroll-library">
               Browse Catalog
@@ -480,8 +446,7 @@ function renderCatalogGrid(filteredGames) {
       return `
         <div class="state-card">
           <p class="state-title">No games in catalog</p>
-          <p class="state-text">Add an iframe URL or embed snippet to start building your games.json library.</p>
-          <button type="button" class="btn btn-primary" data-action="open-add-modal">${ICONS.plus} Add Iframe Game</button>
+          <p class="state-text">Add game iframe entries to public/games.json to populate the library.</p>
         </div>`;
     }
 
@@ -540,19 +505,6 @@ function renderCatalogGrid(filteredGames) {
                 >
                   ${isFav ? ICONS.heartFilled : ICONS.heart}
                 </button>
-                ${
-                  game.isCustom
-                    ? `<button
-                        type="button"
-                        class="icon-btn danger"
-                        data-action="delete-custom"
-                        data-id="${escapeHtml(game.id)}"
-                        aria-label="Remove ${escapeHtml(game.title)}"
-                      >
-                        ${ICONS.trash}
-                      </button>`
-                    : ''
-                }
               </div>
             </div>
 
@@ -582,63 +534,6 @@ function renderCatalogGrid(filteredGames) {
 
 function renderModals() {
   let html = '';
-
-  if (state.showAddModal) {
-    html += `
-      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-game-title" data-action="backdrop-close">
-        <div class="modal-panel">
-          <div class="modal-header">
-            <h2 id="add-game-title" class="modal-title">Add Iframe Game</h2>
-            <button type="button" class="icon-btn" data-action="close-modals" aria-label="Close dialog">
-              ${ICONS.close}
-            </button>
-          </div>
-
-          <form class="modal-body" id="add-game-form">
-            ${state.addFormError ? `<div class="form-error">${escapeHtml(state.addFormError)}</div>` : ''}
-
-            <div>
-              <label for="game-title" class="form-label">Game Title</label>
-              <input id="game-title" name="title" type="text" class="form-control" placeholder="e.g. Retro Pinball" required />
-            </div>
-
-            <div class="form-row">
-              <div>
-                <label for="game-category" class="form-label">Category</label>
-                <select id="game-category" name="category" class="form-control">
-                  <option value="Arcade">Arcade</option>
-                  <option value="Puzzle">Puzzle</option>
-                  <option value="Action">Action</option>
-                  <option value="Classic">Classic</option>
-                </select>
-              </div>
-              <div>
-                <label for="game-controls" class="form-label">Controls</label>
-                <input id="game-controls" name="controls" type="text" class="form-control" value="Keyboard / Mouse" />
-              </div>
-            </div>
-
-            <div>
-              <label for="game-iframe" class="form-label">Iframe URL or &lt;iframe&gt; HTML Snippet</label>
-              <textarea id="game-iframe" name="iframeInput" rows="3" class="form-control mono" placeholder='<iframe src="https://example.com/game" title="My Game"></iframe>' required></textarea>
-            </div>
-
-            <div>
-              <label for="game-desc" class="form-label">Short Description</label>
-              <input id="game-desc" name="description" type="text" class="form-control" placeholder="Brief overview of how to play" />
-            </div>
-
-            <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-action="close-modals">Cancel</button>
-              <button type="submit" class="btn btn-primary">
-                ${ICONS.plus}
-                Save to Library
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>`;
-  }
 
   if (state.showJsonModal) {
     const formattedJson = JSON.stringify({ games: getAllGames() }, null, 2);
@@ -696,18 +591,16 @@ function render() {
     <div id="top" class="app-shell">
       <header class="site-header">
         <div class="container header-inner">
-          <a href="#top" class="brand-wordmark" data-action="go-home">ArcadeVault</a>
+          <a href="#top" class="brand-wordmark" data-action="go-home">CR's Unblocked Games</a>
 
           <nav class="primary-nav" aria-label="Primary navigation">
             <button type="button" class="nav-link ${state.navSection === 'all' && !activeGame ? 'active' : ''}" data-action="nav-section" data-section="all">All Games</button>
             <button type="button" class="nav-link ${state.navSection === 'recent' && !activeGame ? 'active' : ''}" data-action="nav-section" data-section="recent">Recently Played</button>
             <button type="button" class="nav-link ${state.navSection === 'favorites' && !activeGame ? 'active' : ''}" data-action="nav-section" data-section="favorites">Favorites</button>
-            <button type="button" class="nav-link" data-action="open-json-modal">JSON Catalog</button>
           </nav>
 
-          <button type="button" class="btn btn-primary" data-action="open-add-modal">
-            ${ICONS.plus}
-            Add Game
+          <button type="button" class="btn btn-primary" data-action="open-json-modal">
+            JSON Catalog
           </button>
         </div>
       </header>
@@ -719,7 +612,6 @@ function render() {
           <button type="button" class="mobile-nav-btn ${state.navSection === 'all' ? 'active' : ''}" data-action="nav-section" data-section="all">All Games</button>
           <button type="button" class="mobile-nav-btn ${state.navSection === 'recent' ? 'active' : ''}" data-action="nav-section" data-section="recent">Recently Played</button>
           <button type="button" class="mobile-nav-btn ${state.navSection === 'favorites' ? 'active' : ''}" data-action="nav-section" data-section="favorites">Favorites</button>
-          <button type="button" class="mobile-nav-btn" data-action="open-json-modal">JSON Catalog</button>
         </div>
 
         <section id="library" class="container catalog-section">
@@ -764,10 +656,9 @@ function render() {
 
       <footer class="site-footer">
         <div class="container footer-inner">
-          <span>ArcadeVault · Pure HTML, CSS, JavaScript & JSON Iframe Catalog</span>
+          <span>CR's Unblocked Games · Pure HTML, CSS, JavaScript & JSON Iframe Catalog</span>
           <div class="footer-links">
             <button type="button" class="footer-link-btn" data-action="open-json-modal">Inspect games.json</button>
-            <button type="button" class="footer-link-btn" data-action="open-add-modal">Add Custom Iframe</button>
           </div>
         </div>
       </footer>
@@ -790,57 +681,6 @@ function render() {
           restored.setSelectionRange(cursor, cursor);
         }
       }
-    });
-  }
-
-  const addForm = document.getElementById('add-game-form');
-  if (addForm) {
-    addForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const formData = new FormData(addForm);
-      const title = String(formData.get('title') || '').trim();
-      const category = String(formData.get('category') || 'Arcade');
-      const controls = String(formData.get('controls') || '').trim();
-      const description = String(formData.get('description') || '').trim();
-      const iframeRaw = String(formData.get('iframeInput') || '');
-      const extractedSrc = parseIframeInput(iframeRaw);
-
-      if (!title) {
-        state.addFormError = 'Enter a game title.';
-        render();
-        return;
-      }
-
-      if (!extractedSrc || !isSafeIframeSrc(extractedSrc)) {
-        state.addFormError = 'Enter a valid http/https URL, relative ./games/... path, or <iframe> tag.';
-        render();
-        return;
-      }
-
-      const newGame = {
-        id: `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString(36)}`,
-        title,
-        category,
-        description: description || 'Custom iframe game added to your local catalog.',
-        controls: controls || 'Keyboard / Mouse',
-        isCustom: true,
-        iframe: {
-          src: extractedSrc,
-          title,
-          allow: 'fullscreen; autoplay',
-          sandbox: 'allow-scripts allow-same-origin',
-          embedHtml: `<iframe src="${extractedSrc}" title="${title}" allow="fullscreen; autoplay" sandbox="allow-scripts allow-same-origin"></iframe>`,
-        },
-      };
-
-      state.customGames = [newGame, ...state.customGames];
-      writeStorageArray(CUSTOM_GAMES_KEY, state.customGames);
-      state.addFormError = '';
-      state.showAddModal = false;
-      state.navSection = 'all';
-      state.category = 'All';
-      state.searchQuery = '';
-      render();
     });
   }
 }
@@ -909,11 +749,6 @@ appRoot?.addEventListener('click', async (e) => {
       if (id) toggleFavorite(id);
       break;
     }
-    case 'delete-custom': {
-      const id = actionEl.getAttribute('data-id');
-      if (id) deleteCustomGame(id);
-      break;
-    }
     case 'scroll-library':
       document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' });
       break;
@@ -926,11 +761,6 @@ appRoot?.addEventListener('click', async (e) => {
       state.searchQuery = '';
       render();
       break;
-    case 'open-add-modal':
-      state.addFormError = '';
-      state.showAddModal = true;
-      render();
-      break;
     case 'open-json-modal':
       state.copiedJson = false;
       state.showJsonModal = true;
@@ -938,7 +768,6 @@ appRoot?.addEventListener('click', async (e) => {
       break;
     case 'close-modals':
     case 'backdrop-close':
-      state.showAddModal = false;
       state.showJsonModal = false;
       render();
       break;
@@ -979,8 +808,7 @@ document.addEventListener('fullscreenchange', () => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && (state.showAddModal || state.showJsonModal)) {
-    state.showAddModal = false;
+  if (e.key === 'Escape' && state.showJsonModal) {
     state.showJsonModal = false;
     render();
   }

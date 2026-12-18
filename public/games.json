@@ -6,6 +6,7 @@
       "category": "Action",
       "description": "Hit the court solo or with a friend in fast-paced arcade basketball matches.",
       "controls": "WASD, Arrow Keys & Space",
+      "thumbnail": "https://i.ibb.co/27WysXSN/istockphoto-1640641405-640x640.jpg",
       "coverStyle": "basketball",
       "featured": true,
       "iframe": {
