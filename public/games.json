@@ -12,7 +12,7 @@
         "id": "gameFrame",
         "width": "1060",
         "height": "650",
-        "src": "/games/2024/gm/basketball-stars/index.html",
+        "src": "https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html",
         "title": "Basketball Stars",
         "marginwidth": "0",
         "marginheight": "0",
@@ -22,7 +22,7 @@
         "scrolling": "no",
         "allow": "fullscreen; autoplay",
         "allowfullscreen": "allowfullscreen",
-        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\" data-wg-content=\"true\"></iframe>"
+        "embedHtml": "<iframe id=\"gameFrame\" width=\"1060\" height=\"650\" src=\"https://dnrweqffuwjtx.cloudfront.net/games/2024/gm/basketball-stars/index.html\" marginwidth=\"0\" marginheight=\"0\" hspace=\"0\" vspace=\"0\" frameborder=\"0\" scrolling=\"no\" webkitallowfullscreen=\"webkitallowfullscreen\" mozallowfullscreen=\"mozallowfullscreen\" msallowfullscreen=\"true\" allowfullscreen=\"allowfullscreen\" data-wg-content=\"true\"></iframe>"
       }
     }
   ]
