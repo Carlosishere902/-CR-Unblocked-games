@@ -1,0 +1,116 @@
+{
+  "entities": {
+    "ChessRoom": {
+      "title": "ChessRoom",
+      "description": "A real-time two-player online chess match identified by a 6-character room code.",
+      "type": "object",
+      "properties": {
+        "roomCode": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 6,
+          "pattern": "^[A-Z0-9]{6}$",
+          "description": "6-character uppercase alphanumeric code used to join the room."
+        },
+        "whiteUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase UID of the player who created the room and plays White."
+        },
+        "whiteName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Display name for White (no PII/email)."
+        },
+        "blackUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Firebase UID of the player who joined as Black, or empty while waiting."
+        },
+        "blackName": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Display name for Black, or empty while waiting."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "playing", "finished"],
+          "description": "Current lifecycle state of the chess room."
+        },
+        "winner": {
+          "type": "string",
+          "enum": ["", "w", "b", "draw"],
+          "description": "Match outcome when status is finished, otherwise empty string."
+        },
+        "turn": {
+          "type": "string",
+          "enum": ["w", "b"],
+          "description": "Color whose turn it is to move."
+        },
+        "fen": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 120,
+          "description": "Standard Forsyth-Edwards Notation string for the current board state."
+        },
+        "moveCount": {
+          "type": "number",
+          "description": "Total number of half-moves played so far."
+        },
+        "lastMove": {
+          "type": "string",
+          "maxLength": 10,
+          "description": "UCI coordinate string for the last move (e.g. e2e4)."
+        },
+        "lastSan": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "Standard algebraic notation for the last move (e.g. Nf3+)."
+        },
+        "moves": {
+          "type": "array",
+          "description": "Bounded list (max 250) of algebraic notation strings for move history."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the room was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest room mutation."
+        }
+      },
+      "required": [
+        "roomCode",
+        "whiteUid",
+        "whiteName",
+        "blackUid",
+        "blackName",
+        "status",
+        "winner",
+        "turn",
+        "fen",
+        "moveCount",
+        "lastMove",
+        "lastSan",
+        "moves",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/chessRooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/ChessRoom"
+      },
+      "description": "Real-time online chess match documents looked up strictly by 6-character room code (no list scraping)."
+    }
+  }
+}

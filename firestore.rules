@@ -1,0 +1,145 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoomId(id) {
+      return isValidId(id) && id.size() == 6 && id.matches('^[A-Z0-9]{6}$');
+    }
+
+    function isValidUidString(val, allowEmpty) {
+      return val is string
+        && val.size() <= 128
+        && (allowEmpty ? val.matches('^[a-zA-Z0-9_\\-]*$') : (val.size() >= 1 && val.matches('^[a-zA-Z0-9_\\-]+$')));
+    }
+
+    function isValidChessRoom(data) {
+      return data.keys().hasAll([
+          'roomCode', 'whiteUid', 'whiteName', 'blackUid', 'blackName',
+          'status', 'winner', 'turn', 'fen', 'moveCount',
+          'lastMove', 'lastSan', 'moves', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'roomCode', 'whiteUid', 'whiteName', 'blackUid', 'blackName',
+          'status', 'winner', 'turn', 'fen', 'moveCount',
+          'lastMove', 'lastSan', 'moves', 'createdAt', 'updatedAt'
+        ])
+        && data.roomCode is string && data.roomCode.size() == 6 && data.roomCode.matches('^[A-Z0-9]{6}$')
+        && isValidUidString(data.whiteUid, false)
+        && data.whiteName is string && data.whiteName.size() >= 1 && data.whiteName.size() <= 60
+        && isValidUidString(data.blackUid, true)
+        && data.blackName is string && data.blackName.size() <= 60
+        && data.status is string && data.status in ['waiting', 'playing', 'finished']
+        && data.winner is string && data.winner in ['', 'w', 'b', 'draw']
+        && data.turn is string && data.turn in ['w', 'b']
+        && data.fen is string && data.fen.size() >= 10 && data.fen.size() <= 120
+        && data.moveCount is int && data.moveCount >= 0 && data.moveCount <= 1000
+        && data.lastMove is string && data.lastMove.size() <= 10
+        && data.lastSan is string && data.lastSan.size() <= 12
+        && data.moves is list && data.moves.size() <= 250 && (data.moves.size() == 0 || data.moves[0] is string)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isJoinAction() {
+      return existing().status == 'waiting'
+        && existing().blackUid == ''
+        && request.auth.uid != existing().whiteUid
+        && incoming().blackUid == request.auth.uid
+        && incoming().blackName.size() >= 1
+        && incoming().status == 'playing'
+        && incoming().diff(existing()).affectedKeys().hasOnly(['blackUid', 'blackName', 'status', 'updatedAt']);
+    }
+
+    function isMoveAction() {
+      return existing().status == 'playing'
+        && ((existing().turn == 'w' && request.auth.uid == existing().whiteUid)
+          || (existing().turn == 'b' && request.auth.uid == existing().blackUid))
+        && incoming().turn == (existing().turn == 'w' ? 'b' : 'w')
+        && incoming().moveCount == existing().moveCount + 1
+        && incoming().lastMove.size() >= 4
+        && incoming().lastSan.size() >= 2
+        && (incoming().moves.size() == existing().moves.size() + 1
+          || (existing().moves.size() == 250 && incoming().moves.size() == 250))
+        && ((incoming().status == 'playing' && incoming().winner == '')
+          || (incoming().status == 'finished' && incoming().winner in ['w', 'b', 'draw']))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fen', 'turn', 'moveCount', 'lastMove', 'lastSan', 'moves', 'status', 'winner', 'updatedAt'
+        ]);
+    }
+
+    function isResignAction() {
+      return existing().status == 'playing'
+        && (request.auth.uid == existing().whiteUid || request.auth.uid == existing().blackUid)
+        && incoming().status == 'finished'
+        && incoming().winner == (request.auth.uid == existing().whiteUid ? 'b' : 'w')
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'winner', 'updatedAt']);
+    }
+
+    match /chessRooms/{roomId} {
+      // Single-room lookup by exact 6-char code only; no collection listing/scraping
+      allow get: if isSignedIn() && isVerified() && isValidRoomId(roomId);
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isVerified()
+        && isValidRoomId(roomId)
+        && isValidChessRoom(incoming())
+        && incoming().roomCode == roomId
+        && incoming().whiteUid == request.auth.uid
+        && incoming().blackUid == ''
+        && incoming().blackName == ''
+        && incoming().status == 'waiting'
+        && incoming().winner == ''
+        && incoming().turn == 'w'
+        && incoming().moveCount == 0
+        && incoming().lastMove == ''
+        && incoming().lastSan == ''
+        && incoming().moves.size() == 0
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isVerified()
+        && isValidRoomId(roomId)
+        && isValidChessRoom(incoming())
+        && incoming().roomCode == existing().roomCode
+        && incoming().whiteUid == existing().whiteUid
+        && incoming().whiteName == existing().whiteName
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && existing().status != 'finished'
+        && (isJoinAction() || isMoveAction() || isResignAction());
+
+      allow delete: if isSignedIn()
+        && isVerified()
+        && isValidRoomId(roomId)
+        && existing().status == 'waiting'
+        && existing().whiteUid == request.auth.uid;
+    }
+  }
+}

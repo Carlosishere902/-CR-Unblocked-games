@@ -130,6 +130,68 @@
         "allowfullscreen": "allowfullscreen",
         "embedHtml": "<iframe src=\"https://footballlegends-pro.github.io/football-legends/\" width=\"920\" height=\"480\" scrolling=\"no\" frameborder=\"0\" allowfullscreen></iframe>"
       }
+    },
+    {
+      "id": "smash-karts",
+      "title": "Smash Karts",
+      "category": "Action",
+      "description": "Race, drift, and blast rivals with rockets and power-ups in chaotic 3D multiplayer kart battles.",
+      "controls": "WASD / Arrow Keys & Space",
+      "thumbnail": "https://i.ibb.co/15ZPKtv/images-q-tbn-ANd9-Gc-T7yf1x-CC8-Rs-CSNQix-Lwm58g-CWFTG8n-RHSf-HVWap-Yxr9b-CESw-EFBXm6mro-s-10.jpg",
+      "coverStyle": "smashkarts",
+      "featured": false,
+      "iframe": {
+        "width": "100%",
+        "height": "600",
+        "src": "https://smashkarts.io/",
+        "title": "Smash Karts",
+        "frameborder": "0",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://smashkarts.io/\" width=\"100%\" height=\"600px\" frameborder=\"0\" allowfullscreen=\"true\" allow=\"autoplay; fullscreen; gamepad\"></iframe>"
+      }
+    },
+    {
+      "id": "basket-random",
+      "title": "Basket Random",
+      "category": "Action",
+      "description": "Score hilarious ragdoll dunks across ever-changing courts, balls, and physics in 1P or 2P matches.",
+      "controls": "W / Up Arrow (Jump & Shoot)",
+      "thumbnail": "https://i.ibb.co/G4jJScNf/basket-random-1x1-cover-format-auto-quality-100-metadata-none-width-1200.jpg",
+      "coverStyle": "basketrandom",
+      "featured": false,
+      "iframe": {
+        "width": "100%",
+        "height": "600",
+        "src": "https://unblockedgames1024.gitlab.io/basket-random/",
+        "title": "Basket Random",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *; gamepad *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"https://unblockedgames1024.gitlab.io/basket-random/\" width=\"100%\" height=\"600\" frameborder=\"0\" allow=\"fullscreen; autoplay\" loading=\"lazy\" allowfullscreen></iframe>"
+      }
+    },
+    {
+      "id": "fritz-chess",
+      "title": "Chess (1P, 2P & Online)",
+      "category": "Classic",
+      "description": "Play classic chess directly on this site against AI, 2 players on one screen, or online across two computers with a room code.",
+      "controls": "Mouse / Touch (Click Pieces to Move)",
+      "thumbnail": "https://i.ibb.co/CKTMMKMf/Chess-Set.jpg",
+      "coverStyle": "chess",
+      "featured": false,
+      "iframe": {
+        "width": "100%",
+        "height": "600",
+        "src": "./games/chess.html",
+        "title": "Chess (1P, 2P & Online)",
+        "frameborder": "0",
+        "scrolling": "no",
+        "allow": "fullscreen *; autoplay *",
+        "allowfullscreen": "allowfullscreen",
+        "embedHtml": "<iframe src=\"./games/chess.html\" width=\"100%\" height=\"600\" frameborder=\"0\" scrolling=\"no\" allowfullscreen></iframe>"
+      }
     }
   ]
 }

@@ -1,4 +1,3 @@
-const CATEGORIES = ['All', 'Puzzle', 'Arcade', 'Action', 'Classic'];
 const FAVORITES_KEY = 'arcadevault_favorites_v1';
 const RECENT_KEY = 'arcadevault_recent_v1';
 const HERO_BANNER_SRC = './src/assets/images/arcade_hero_banner_1797554259270.jpg';
@@ -272,6 +271,91 @@ function getGeometricCoverSvg(coverStyle, title) {
           <polygon points="200,101 209,107 206,118 194,118 191,107" fill="#0b1126" />
           <path d="M168 122 L148 134 M232 122 L252 134" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 5" />
         </svg>`;
+    case 'smashkarts':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="sk-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+              <stop offset="55%" stop-color="#a855f7" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#sk-glow)" />
+          <path d="M24 220 Q200 185 376 220" fill="none" stroke="#22d3ee" stroke-width="3" stroke-opacity="0.45" />
+          <path d="M24 238 Q200 205 376 238" fill="none" stroke="#a855f7" stroke-width="2" stroke-dasharray="10 10" stroke-opacity="0.5" />
+          <polygon points="118,176 282,176 300,206 100,206" fill="#1e293b" stroke="#22d3ee" stroke-width="2" />
+          <rect x="132" y="138" width="136" height="42" rx="14" fill="#ef4444" stroke="#050816" stroke-width="3" />
+          <rect x="168" y="114" width="64" height="34" rx="14" fill="#f59e0b" stroke="#050816" stroke-width="3" />
+          <rect x="190" y="122" width="32" height="14" rx="4" fill="#050816" />
+          <circle cx="136" cy="204" r="24" fill="#0b1126" stroke="#22d3ee" stroke-width="4" />
+          <circle cx="136" cy="204" r="9" fill="#22d3ee" />
+          <circle cx="264" cy="204" r="24" fill="#0b1126" stroke="#22d3ee" stroke-width="4" />
+          <circle cx="264" cy="204" r="9" fill="#22d3ee" />
+          <polygon points="88,162 126,154 114,174" fill="#f59e0b" />
+          <polygon points="292,130 330,118 320,144" fill="#22d3ee" fill-opacity="0.85" />
+          <circle cx="330" cy="112" r="10" fill="#a855f7" stroke="#f1f5f9" stroke-width="2" />
+        </svg>`;
+    case 'basketrandom':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="br-glow" cx="50%" cy="46%" r="58%">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.28" />
+              <stop offset="55%" stop-color="#22d3ee" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#br-glow)" />
+          <rect x="0" y="226" width="400" height="74" fill="#172038" />
+          <line x1="0" y1="226" x2="400" y2="226" stroke="#f97316" stroke-width="2" stroke-opacity="0.55" />
+          <rect x="40" y="92" width="12" height="134" fill="#475569" />
+          <rect x="34" y="76" width="18" height="58" rx="4" fill="#f1f5f9" />
+          <rect x="52" y="114" width="38" height="7" rx="3" fill="#f97316" />
+          <rect x="348" y="92" width="12" height="134" fill="#475569" />
+          <rect x="348" y="76" width="18" height="58" rx="4" fill="#f1f5f9" />
+          <rect x="310" y="114" width="38" height="7" rx="3" fill="#22d3ee" />
+          <g transform="rotate(-18 148 182)">
+            <circle cx="148" cy="144" r="14" fill="#22d3ee" />
+            <rect x="136" y="160" width="24" height="44" rx="7" fill="#38bdf8" />
+            <line x1="158" y1="168" x2="184" y2="128" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+          </g>
+          <g transform="rotate(14 252 178)">
+            <circle cx="252" cy="140" r="14" fill="#a855f7" />
+            <rect x="240" y="156" width="24" height="44" rx="7" fill="#f43f5e" />
+            <line x1="242" y1="164" x2="218" y2="124" stroke="#f43f5e" stroke-width="9" stroke-linecap="round" />
+          </g>
+          <circle cx="200" cy="96" r="22" fill="#f97316" stroke="#050816" stroke-width="3" />
+          <path d="M178 96 h44 M200 74 v44" stroke="#050816" stroke-width="2.5" />
+        </svg>`;
+    case 'chess':
+      return `
+        <svg viewBox="0 0 400 300" class="game-cover-svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="chess-glow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#a855f7" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#050816" stop-opacity="0" />
+            </radialGradient>
+            <pattern id="chess-board" width="56" height="56" patternUnits="userSpaceOnUse" x="88" y="38">
+              <rect width="56" height="56" fill="#0f172a" />
+              <rect width="28" height="28" fill="#1e293b" />
+              <rect x="28" y="28" width="28" height="28" fill="#1e293b" />
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="#050816" />
+          <rect width="400" height="300" fill="url(#chess-glow)" />
+          <rect x="88" y="38" width="224" height="224" rx="10" fill="url(#chess-board)" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.55" />
+          <g transform="translate(158, 90)">
+            <path d="M22 108 h40 l-6 -42 h-28 z" fill="#f1f5f9" stroke="#050816" stroke-width="3" />
+            <rect x="16" y="106" width="52" height="12" rx="4" fill="#f1f5f9" stroke="#050816" stroke-width="3" />
+            <rect x="24" y="54" width="36" height="12" rx="4" fill="#22d3ee" stroke="#050816" stroke-width="2.5" />
+            <circle cx="42" cy="40" r="14" fill="#f1f5f9" stroke="#050816" stroke-width="3" />
+            <path d="M42 12 v18 M34 20 h16" stroke="#22d3ee" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </svg>`;
     default:
       return `
         <div style="width:100%;height:100%;background:linear-gradient(135deg,#080d1e,#141c38);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;">
@@ -286,7 +370,6 @@ const state = {
   loading: true,
   loadError: '',
   navSection: 'all',
-  category: 'All',
   searchQuery: '',
   activeGameId: null,
   reloadKey: 0,
@@ -432,10 +515,6 @@ function getFilteredGames() {
       .filter(Boolean);
   }
 
-  if (state.category !== 'All') {
-    list = list.filter((g) => g.category === state.category);
-  }
-
   const q = state.searchQuery.trim().toLowerCase();
   if (q) {
     list = list.filter(
@@ -550,9 +629,7 @@ function renderHero(featuredGame) {
           <p class="hero-kicker">Unblocked HTML5 Arcade</p>
           <h1 class="hero-title">Instant browser games, powered by a JSON iframe catalog.</h1>
           <p class="hero-desc">
-            Play classic puzzle, action, and arcade games directly in your browser with zero
-            downloads or external trackers. Every title is stored cleanly as an iframe entry
-            in a single JSON file.
+            Every title is stored cleanly as an iframe entry in a single JSON file.
           </p>
           <div class="hero-actions">
             ${
@@ -806,20 +883,6 @@ function render() {
             </div>
 
             <div class="catalog-filters">
-              <div class="category-tabs" role="tablist" aria-label="Filter by category">
-                ${CATEGORIES.map(
-                  (cat) => `
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected="${state.category === cat ? 'true' : 'false'}"
-                    class="category-tab ${state.category === cat ? 'active' : ''}"
-                    data-action="set-category"
-                    data-category="${cat}"
-                  >${cat}</button>`
-                ).join('')}
-              </div>
-
               <div class="search-box">
                 <span class="search-icon">${ICONS.search}</span>
                 <input
@@ -891,10 +954,6 @@ appRoot?.addEventListener('click', async (e) => {
       state.navSection = actionEl.getAttribute('data-section') || 'all';
       render();
       break;
-    case 'set-category':
-      state.category = actionEl.getAttribute('data-category') || 'All';
-      render();
-      break;
     case 'launch-game': {
       const id = actionEl.getAttribute('data-id');
       if (id) launchGame(id);
@@ -954,7 +1013,6 @@ appRoot?.addEventListener('click', async (e) => {
       break;
     case 'reset-filters':
       state.navSection = 'all';
-      state.category = 'All';
       state.searchQuery = '';
       render();
       break;
