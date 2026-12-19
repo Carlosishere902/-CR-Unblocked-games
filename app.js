@@ -584,7 +584,6 @@ function renderHero(featuredGame) {
               featuredGame
                 ? `<div class="hero-overlay-content">
                     <div>
-                      <p class="hero-spot-kicker">Featured Iframe Title</p>
                       <p class="hero-spot-title">${escapeHtml(featuredGame.title)}</p>
                       <p class="hero-spot-meta">${escapeHtml(featuredGame.category)} · ${escapeHtml(featuredGame.controls)}</p>
                     </div>

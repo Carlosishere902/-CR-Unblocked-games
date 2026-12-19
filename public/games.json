@@ -32,6 +32,7 @@
       "category": "Action",
       "description": "Bump rivals off physics arenas in fast-paced multiplayer matches with custom maps and heavy slams.",
       "controls": "Arrow Keys & X",
+      "thumbnail": "https://i.ibb.co/3m70b69B/images.jpg",
       "coverStyle": "bonk",
       "featured": false,
       "iframe": {
@@ -52,6 +53,7 @@
       "category": "Action",
       "description": "Dribble, pass, and bend winning shots in fast 3D tournament soccer matches.",
       "controls": "Mouse / Touch (Drag to Move & Shoot)",
+      "thumbnail": "https://i.ibb.co/4gZnw84r/unnamed.png",
       "coverStyle": "soccer",
       "featured": false,
       "iframe": {
@@ -72,6 +74,7 @@
       "category": "Action",
       "description": "Curve shots past the wall and beat the goalkeeper to rack up high scores in 3D free kick challenges.",
       "controls": "Mouse / Touch (Swipe to Shoot)",
+      "thumbnail": "https://i.ibb.co/23LQDcVk/81el-YGMMH4-L.png",
       "coverStyle": "freekick",
       "featured": false,
       "iframe": {
@@ -92,6 +95,7 @@
       "category": "Arcade",
       "description": "Dash, jump, and rotate gravity through endless floating space tunnels.",
       "controls": "Arrow Keys / WASD & Space",
+      "thumbnail": "https://i.ibb.co/gMVV2H9C/run3.png",
       "coverStyle": "run3",
       "featured": false,
       "iframe": {
@@ -112,6 +116,7 @@
       "category": "Action",
       "description": "Play fast-paced 1v1 and 2v2 arcade soccer matches solo or with a friend using super shots and headers.",
       "controls": "WASD / Arrow Keys, X/Z or K/L",
+      "thumbnail": "https://i.ibb.co/fGVX1MY3/poki-football-legends-icon-filled-256.png",
       "coverStyle": "footballlegends",
       "featured": false,
       "iframe": {
